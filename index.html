@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Car Paint Viewer: an open source three.js studio for trying car paint colors and finishes on a 3D model."
+    />
+    <title>Car Paint Viewer · Hoss Design USA</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+
+    <!--
+      three.js is loaded from a pinned CDN version through an import map, so
+      there is no build step. "three" resolves to the core library and
+      "three/addons/" to the examples/jsm folder (controls, loaders, ...).
+    -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- 3D canvas is inserted here by scene.js -->
+    <div id="viewport" aria-label="3D car view"></div>
+
+    <!-- Branding -->
+    <header class="brand">
+      <h1>Car Paint Viewer</h1>
+      <p>by <a href="https://hossdesignusa.com" target="_blank" rel="noopener">Hoss Design USA</a></p>
+    </header>
+
+    <!-- Control panel: filled by ui.js -->
+    <aside id="panel" class="panel" aria-label="Paint controls"></aside>
+
+    <!-- Mobile only: opens/closes the panel -->
+    <button id="panel-toggle" class="panel-toggle" type="button" aria-controls="panel" aria-expanded="false">
+      Paint options
+    </button>
+
+    <!-- Shown while a dropped model is loading, and for error messages -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Full-window hint while dragging a file over the page -->
+    <div id="drop-overlay" class="drop-overlay" hidden>
+      <div class="drop-overlay__box">Drop a .glb or .gltf file to load your car</div>
+    </div>
+
+    <noscript>Car Paint Viewer needs JavaScript and WebGL.</noscript>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

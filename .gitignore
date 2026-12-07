@@ -1,0 +1,12 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local dependencies (this project has no build step, but just in case)
+node_modules/
+
+# Logs and temporary files
+*.log
+*.tmp
